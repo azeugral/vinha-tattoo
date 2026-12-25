@@ -119,4 +119,56 @@ dialog::backdrop{background:rgba(27,16,22,.9)}
 
 .sobe{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.16,.84,.32,1),transform .5s cubic-bezier(.16,.84,.32,1)}
 .sobe.visto{opacity:1;transform:none}
+/* detalhes: gravuras dela, fases da lua, fita e faixas em vinho */
+.hero{height:calc(100vh - 50px);height:calc(100svh - 50px);position:relative}
+.emblema{height:clamp(44px,8vh,86px);width:auto;margin:-2px 0 2px;animation:entra .8s cubic-bezier(.16,.84,.32,1) both}
+.lateral{display:none;position:absolute;width:clamp(128px,calc(50vw - 560px),300px);bottom:6vh;animation:entra .9s .2s cubic-bezier(.16,.84,.32,1) both}
+.lateral.esq{left:clamp(10px,2vw,40px)}.lateral.dir{right:clamp(10px,2vw,40px)}
+@media(min-width:1280px) and (min-aspect-ratio:3/2){.lateral{display:block}}
+@media(max-height:819px){.emblema{display:none}.fases{display:none}.hero{padding-bottom:14px}h1{font-size:clamp(38px,min(6.6vw,8.4vh),80px)}}
+@media(min-width:900px){.frase{max-width:none}.botoes{margin-top:10px}}
+@media(max-width:560px) and (max-height:819px){h1{font-size:clamp(34px,11vw,52px)}.frase{font-size:15px}.botoes{margin-top:10px}.hero .btn{min-height:42px}}
+.fases{display:block;color:var(--vinho);line-height:0;margin-top:6px}
+.fases svg{display:inline-block;width:132px;height:20px;fill:currentColor}
+.trio{margin:8px 0}
+.quadros{bottom:28px}
+#cetim{height:calc(100% - 28px)}
+.placa{position:absolute;left:-1px;right:-1px;top:calc(100% + 5px);font:500 15px/22px var(--titulo);color:var(--vinho);white-space:nowrap;transition:opacity .3s}
+.quadro.meio{height:min(100%,calc((100cqw - 10px)*1.25))}
+.quadro.lado{height:86%}
+.quadro{box-shadow:0 18px 40px -22px rgba(70,20,35,.45);outline:1px solid rgba(122,20,48,.55);outline-offset:4px}
+.fita{height:50px;overflow:hidden;background:var(--vinho);color:#f3e9ea;border-block:4px double rgba(243,233,234,.45)}
+.fita div{display:flex;width:max-content;animation:fita 34s linear infinite}
+.fita p{display:flex;align-items:center;font:500 18px/42px var(--titulo);white-space:nowrap}
+.fita span{padding:0 26px}
+.fita i{width:34px;height:34px;background:url(../img/a/mariposa-c.webp) center/contain no-repeat}
+@keyframes fita{to{transform:translateX(-50%)}}
+.emb{height:clamp(84px,9vw,128px);width:auto;max-width:70%;object-fit:contain;margin:0 auto 14px}
+.ama{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.ama h3{margin-top:14px;font-size:22px;color:var(--vinho)}.ama p{font-size:14px;color:var(--mudo);line-height:1.4;text-wrap:balance}
+.ama img{aspect-ratio:4/5;object-fit:cover}
+@media(max-width:700px){.ama{grid-template-columns:1fr 1fr;gap:18px 10px}}
+.faixa{position:relative;overflow:hidden;max-width:none;margin-top:clamp(72px,9vw,120px);padding:clamp(64px,8vw,100px) max(16px,calc(50% - 574px));color:#f3e9ea;
+  background:linear-gradient(rgba(62,8,26,.9),rgba(40,6,18,.94)),url(../img/cetim.webp) center/cover;border-block:6px double rgba(243,233,234,.28)}
+.faixa h2{color:#f7efef}.faixa .sub{color:#dcc7cc}
+.faixa>*:not(.canto){position:relative;z-index:1}
+.canto{position:absolute;width:clamp(120px,15vw,250px);opacity:.3;top:50%;translate:0 -50%;pointer-events:none}
+.canto.esq{left:clamp(-30px,1vw,30px)}.canto.dir{right:clamp(-30px,1vw,30px)}
+@media(max-width:1279px){.canto{opacity:.16;width:150px}.canto.esq{left:-60px;top:110px}.canto.dir{right:-60px;top:auto;bottom:-40px;translate:0 0}}
+.faixa .mold{background:rgba(255,255,255,.08);border-color:rgba(243,233,234,.35)}
+.faixa .mold::after{border-color:#f3e9ea}
+.faixa button.mold:hover{border-color:#fff}
+.faixa .btn{border-color:#f3e9ea;color:#f3e9ea}.faixa .btn:hover{background:#f3e9ea;color:var(--vinho)}
+.faixa blockquote{background:rgba(255,255,255,.06)}.faixa cite{color:#dcc7cc}
+figcaption{font:500 15px/1.3 var(--titulo);color:var(--vinho);padding-top:8px;text-align:center}
+.sobre figure.mold::after{display:none}.sobre figure img{outline:1px solid var(--linha)}
+.passos li{border:1px solid var(--linha);border-top:3px solid var(--vinho);outline:1px solid rgba(122,20,48,.22);outline-offset:-6px;padding-block:24px}
+.ic{display:block;width:46px;height:46px;margin:0 auto 10px;fill:none;stroke:var(--vinho);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#marcar .passos li h3{color:var(--vinho)}
+#form{border-top:4px double var(--vinho);box-shadow:0 30px 60px -40px rgba(70,20,35,.4)}
+footer{border-top:6px double rgba(243,233,234,.35)}
+footer .emb{height:90px}footer .fases{color:#f3e9ea;margin:0 0 18px}
+@media(max-width:560px){.placa{font-size:14px}.fita p{font-size:16px}}
+@media(max-height:500px){.hero{height:calc(100svh - 0px)}.fases{display:none}.quadros{bottom:0}#cetim{height:100%}.placa{display:none}}
+@media (prefers-reduced-motion:reduce){.fita div,.emblema,.lateral{animation:none}}
 @media (prefers-reduced-motion:reduce){body::before,body::after,h1,.oficio,.frase{animation:none}html{scroll-behavior:auto}}

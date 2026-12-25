@@ -71,6 +71,9 @@ function indices(n){
   if(tres){var g=n%3*3;return [g,g+1,g+2]}
   var k=(1+n)%9;return [k];
 }
+var placas=quadros.map(function(q){return q.querySelector('.placa')});
+var NOMES=['Catrina violeira','Sereia com espelho','Flores com mandala','Deusa tripla','Bruxa na lua','Sereia e lua','Fases da lua','Peixe e estrelas','Bruxa sob a lua cheia'];
+function legenda(){indices(passo).forEach(function(n,i){var p=placas[tres?i:1];p.textContent=NOMES[n];p.style.opacity=1})}
 var passo=0,F0=-.6,F1=1.6,frente=F0,inicio=0,rodando=false,visivel=true,relogio=0;
 function desenha(de,para,f,t){
   for(var i=0;i<3;i++){
@@ -89,21 +92,21 @@ function quadro(t){
   var x=Math.min(1,(t-inicio)/DUR),k=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   desenha(indices(passo),indices(passo+1),F0+(F1-F0)*k,t/1000);
   if(x<1){requestAnimationFrame(quadro);return}
-  passo++;rodando=false;parado();agenda(PAUSA);
+  passo++;rodando=false;parado();legenda();agenda(PAUSA);
 }
 function agenda(ms){
   clearTimeout(relogio);
   relogio=setTimeout(function(){
     if(!visivel||document.hidden){agenda(800);return}
     Promise.all(indices(passo).concat(indices(passo+1)).map(carrega)).then(function(){
-      if(rodando)return;rodando=true;inicio=0;requestAnimationFrame(quadro);
+      if(rodando)return;rodando=true;inicio=0;placas.forEach(function(p){p.style.opacity=0});requestAnimationFrame(quadro);
     });
   },ms);
 }
 function comeca(){
   mede();
   Promise.all(indices(0).concat('s').map(carrega)).then(function(){
-    parado();trio.classList.add('gl');
+    parado();legenda();trio.classList.add('gl');
     /* primeira passada: a dobra cruza os quadros já na chegada */
     rodando=true;inicio=0;
     requestAnimationFrame(function ida(t){
@@ -115,7 +118,7 @@ function comeca(){
   });
 }
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting}).observe(trio);
-var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){mede();if(!rodando&&tex[indices(passo)[0]])Promise.all(indices(passo).map(carrega)).then(parado)},120)});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){mede();if(!rodando&&tex[indices(passo)[0]])Promise.all(indices(passo).map(carrega)).then(function(){parado();legenda()})},120)});
 cv.addEventListener('webglcontextlost',function(){trio.classList.remove('gl');clearTimeout(relogio)});
 comeca();
 })();

@@ -18,9 +18,14 @@ $$('.filtros button').forEach(function(b){b.addEventListener('click',function(){
 mais.addEventListener('click',function(){limite+=24;mostra()});
 mostra();
 
+/* temas: filtra a grade e desce até ela */
+$$('[data-ir]').forEach(function(b){b.addEventListener('click',function(){
+  $('.filtros [data-f="'+b.dataset.ir+'"]').click();$('#trabalhos').scrollIntoView();
+})});
+
 /* foto ampliada */
 var luz=$('#luz'),peca='',arte=false;
-$$('button.mold').forEach(function(b){b.addEventListener('click',function(){
+$$('button.mold[data-g]').forEach(function(b){b.addEventListener('click',function(){
   peca=b.dataset.t;arte=!!b.dataset.arte;$('#luzimg').src=b.dataset.g;$('#luzimg').alt=peca;$('#luzt').textContent=peca;luz.showModal();
 })});
 $('#fecha').addEventListener('click',function(){luz.close()});
@@ -48,6 +53,6 @@ form.addEventListener('submit',function(e){
 /* subida leve ao rolar */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -5% 0px'});
-  $$('section h2,.sub,.artes li,.sobre,blockquote,.passos li').forEach(function(el){el.classList.add('sobe');io.observe(el)});
+  $$('section h2,.sub,.artes li,.ama li,.emb,.sobre,blockquote,.passos li').forEach(function(el){el.classList.add('sobe');io.observe(el)});
 }
 })();
